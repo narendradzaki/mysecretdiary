@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MySecretDiary - Buku Harian Online Pribadi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Merriweather:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home.css"> </head>
+<body class="page-home">
+    <div class="container">
+        <div class="book-spine"></div>
+        <div class="page-container">
+            <div class="header">
+                <h1><i class="fas fa-book"></i> MySecretDiary</h1>
+                <div class="header-buttons">
+                    <a href="auth.html" class="btn btn-secondary"><i class="fas fa-sign-in-alt"></i> Masuk</a>
+                </div>
+            </div>
+            
+            <div class="hero">
+                <div class="hero-content">
+                    <h2>Simpan Kenangan Terindahmu dengan Aman</h2>
+                    <p>MySecretDiary adalah buku harian online pribadi dengan keamanan terbaik untuk menyimpan pemikiran, perasaan, dan momen berharga dalam hidup Anda. Mulai menulis hari ini dan ciptakan warisan digital pribadi Anda.</p>
+                    <div class="hero-buttons">
+                        <a href="auth.html" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> Mulai Sekarang</a>
+                        <a href="#features" class="btn btn-secondary"><i class="fas fa-star"></i> Fitur Unggulan</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%23D2B48C'/%3E%3Cpath d='M100,80 L500,80 L500,320 L100,320 Z' fill='%23FFF8E1' stroke='%238B4513' stroke-width='8'/%3E%3Cpath d='M120,110 L480,110 L480,150 L120,150 Z' fill='%23F5DEB3'/%3E%3Cpath d='M120,170 L480,170 L480,210 L120,210 Z' fill='%23F5DEB3'/%3E%3Cpath d='M120,230 L480,230 L480,270 L120,270 Z' fill='%23F5DEB3'/%3E%3Ccircle cx='140' cy='130' r='10' fill='%238B4513'/%3E%3Ccircle cx='140' cy='190' r='10' fill='%238B4513'/%3E%3Ccircle cx='140' cy='250' r='10' fill='%238B4513'/%3E%3Cpath d='M300,100 C330,60 370,60 400,100' stroke='%238B4513' stroke-width='4' fill='none'/%3E%3C/svg%3E" alt="Ilustrasi Buku Harian">
+                </div>
+            </div>
+            
+            <section id="features" class="features">
+                <h2 class="section-title"><i class="fas fa-star"></i> Fitur Unggulan</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-lock"></i>
+                        <h3>Autentikasi Aman</h3>
+                        <p>Masuk dan daftar dengan aman. Privasi Anda adalah prioritas kami, dan hanya Anda yang dapat mengakses entri buku harian Anda.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-tags"></i>
+                        <h3>Kategori & Mood</h3>
+                        <p>Kelompokkan setiap entri berdasarkan kategori dan lacak perasaan Anda dengan fitur mood untuk refleksi diri yang lebih baik.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-search"></i>
+                        <h3>Pencarian & Filter</h3>
+                        <p>Temukan entri lama dengan mudah menggunakan pencarian kata kunci, serta filter berdasarkan tanggal, kategori, atau mood.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Desain Responsif</h3>
+                        <p>Akses buku harian Anda dari perangkat apa pun, baik itu desktop, tablet, atau ponsel, dengan tampilan yang selalu optimal.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-archive"></i>
+                        <h3>Arsip Entri</h3>
+                        <p>Simpan entri yang tidak ingin ditampilkan tanpa harus menghapusnya secara permanen menggunakan fitur arsip yang praktis.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-pencil-alt"></i>
+                        <h3>Manajemen Entri</h3>
+                        <p>Buat, edit, dan hapus entri harian Anda dengan antarmuka yang bersih dan mudah digunakan, fokus pada pengalaman menulis.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="faq">
+                <h2 class="section-title"><i class="fas fa-question-circle"></i> Pertanyaan Umum</h2>
+                <div class="faq-grid">
+                    <div class="faq-card">
+                        <div class="question">
+                            <h3><i class="fas fa-question"></i> Apakah data saya benar-benar aman?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="answer">
+                            <p>Ya, keamanan adalah prioritas kami. Setiap akun dilindungi oleh sistem autentikasi Firebase yang andal, memastikan hanya Anda yang bisa mengakses data pribadi Anda.</p>
+                        </div>
+                    </div>
+                    <div class="faq-card">
+                        <div class="question">
+                            <h3><i class="fas fa-question"></i> Bisakah saya mengakses dari banyak perangkat?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="answer">
+                            <p>Tentu! Anda bisa mengakses buku harian Anda dari smartphone, tablet, atau komputer. Semua data akan tersinkronisasi secara otomatis di semua perangkat Anda.</p>
+                        </div>
+                    </div>
+                    <div class="faq-card">
+                        <div class="question">
+                            <h3><i class="fas fa-question"></i> Apakah ada batasan jumlah entri?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="answer">
+                            <p>Tidak ada batasan sama sekali! Anda bisa menulis sebanyak yang Anda inginkan tanpa khawatir kehabisan ruang penyimpanan.</p>
+                        </div>
+                    </div>
+                    <div class="faq-card">
+                        <div class="question">
+                            <h3><i class="fas fa-question"></i> Bagaimana cara mencari entri lama?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="answer">
+                            <p>Anda dapat menggunakan bar pencarian untuk mencari berdasarkan judul atau isi. Selain itu, Anda juga bisa menggunakan filter untuk menyaring entri berdasarkan kategori, mood, dan tanggal.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="cta">
+                <h2>Siap Memulai Perjalanan Menulis Anda?</h2>
+                <p>Bergabunglah dengan ribuan pengguna yang telah menemukan manfaat dari menulis jurnal harian secara digital. Mulai hari ini dan ciptakan sejarah pribadi Anda sendiri.</p>
+                <a href="auth.html" class="btn">
+                    <i class="fas fa-book"></i> Buat Buku Harian Sekarang
+                </a>
+            </section>
+            
+            <footer>
+                <p>&copy; 2025 MySecretDiary - Buku Harian Online Pribadi</p>
+                <div class="footer-links">
+                    <a href="https://github.com/narendradzaki" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </footer>
+        </div>
+    </div>
+    
+    <script type="module" src="firebase-init.js"></script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buku Harian - MySecretDiary</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Merriweather:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="book-spine"></div>
+        <div class="page-container">
+            <div class="header">
+                <h1><i class="fas fa-book"></i> MySecretDiary</h1>
+                <div id="user-info">
+                    <p id="user-greeting"></p>
+                    <div class="header-buttons">
+                        <button id="new-entry-btn" title="Entri Baru"><i class="fas fa-plus"></i></button>
+                        <button id="profile-btn" title="Profil"><i class="fas fa-user"></i></button>
+                        <button id="logout-btn" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="notification-container"></div>
+            <div id="confirmation-modal" class="confirmation-modal hidden">
+                <div class="confirmation-box">
+                    <h3 id="confirmation-title"></h3>
+                    <p id="confirmation-message"></p>
+                    <div class="confirmation-buttons">
+                        <button id="confirm-action" class="btn-primary">Ya</button>
+                        <button id="confirm-cancel" class="btn-secondary">Batal</button>
+                    </div>
+                </div>
+            </div>
+            <div id="loading-overlay" class="hidden">
+                <div class="spinner"></div>
+            </div>
+
+            <div class="diary-layout">
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <div class="user-card">
+                        <div class="avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 id="user-name"></h3>
+                        <p id="user-email"></p>
+                    </div>
+                    
+                    <div class="stats-card">
+                        <div class="stat-item">
+                            <i class="fas fa-book"></i>
+                            <span id="total-entries">0</span>
+                            <small>Entri</small>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-smile"></i>
+                            <span id="avg-mood">😐</span>
+                            <small>Mood</small>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-menu">
+                        <a href="diary.html" class="active"><i class="fas fa-home"></i> Beranda</a>
+                        <a href="profile.html"><i class="fas fa-user-cog"></i> Profil</a>
+                    </div>
+                    
+                    <div class="category-list">
+                        <h4><i class="fas fa-tags"></i> Kategori</h4>
+                        <ul id="categories-container"></ul>
+                    </div>
+                </div>
+                
+                <!-- Main Content -->
+                <div class="main-content">
+                    <div class="content-header">
+                        <h2 id="form-title"><i class="fas fa-feather-alt"></i> Entri Baru</h2>
+                        <div class="search-box">
+                            <input type="text" id="search-input" placeholder="Cari entri...">
+                            <button id="search-btn"><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="entry-form">
+                        <div class="form-group">
+                            <input type="text" id="entry-title" placeholder="Judul Entri">
+                        </div>
+                        <div class="form-group">
+                            <div id="entry-content" contenteditable="true" placeholder="Tulis isi entri di sini..."></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="entry-category"><i class="fas fa-tag"></i> Kategori</label>
+                                <input type="text" id="entry-category" list="categories-list" placeholder="Tambahkan kategori">
+                                <datalist id="categories-list"></datalist>
+                            </div>
+                            <div class="form-group">
+                                <label for="entry-mood"><i class="fas fa-smile"></i> Mood</label>
+                                <select id="entry-mood">
+                                    <option value="">Pilih Mood</option>
+                                    <option value="happy">😊 Senang</option>
+                                    <option value="sad">😢 Sedih</option>
+                                    <option value="neutral">😐 Netral</option>
+                                    <option value="angry">😠 Marah</option>
+                                    <option value="excited">🤩 Antusias</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button id="save-entry-btn" class="btn-primary"><i class="fas fa-save"></i> Simpan Entri</button>
+                            <button id="cancel-edit-btn" class="btn-secondary hidden"><i class="fas fa-times"></i> Batal</button>
+                        </div>
+                    </div>
+                    
+                    <div class="filters">
+                        <select id="category-filter">
+                            <option value="">Semua Kategori</option>
+                        </select>
+                        <select id="mood-filter">
+                            <option value="">Semua Mood</option>
+                            <option value="happy">😊 Senang</option>
+                            <option value="sad">😢 Sedih</option>
+                            <option value="neutral">😐 Netral</option>
+                            <option value="angry">😠 Marah</option>
+                            <option value="excited">🤩 Antusias</option>
+                        </select>
+                        <input type="date" id="date-filter">
+                        <select id="status-filter">
+                            <option value="active">Aktif</option>
+                            <option value="archived">Arsip</option>
+                            <option value="all">Semua</option>
+                        </select>
+                    </div>
+                    
+                    <div id="entries-list" class="entries-list"></div>
+                    
+                    <div class="pagination">
+                        <button id="prev-page" disabled><i class="fas fa-chevron-left"></i></button>
+                        <span id="page-info">Halaman 1 dari 1</span>
+                        <button id="next-page" disabled><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
